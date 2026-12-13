@@ -114,6 +114,10 @@ CREATE TABLE IF NOT EXISTS appointment (
     attended BOOLEAN NOT NULL DEFAULT false
 );
 
+-- Visit type: 'regular' (new concern) or 'review' (follow-up). Existing rows become 'regular'.
+ALTER TABLE appointment  ADD COLUMN IF NOT EXISTS visit_type VARCHAR(20) NOT NULL DEFAULT 'regular';
+ALTER TABLE consultation ADD COLUMN IF NOT EXISTS visit_type VARCHAR(20) NOT NULL DEFAULT 'regular';
+
 CREATE TABLE IF NOT EXISTS review (
     review_id UUID PRIMARY KEY,
     reviewer_profile_id UUID NOT NULL REFERENCES profile(profile_id),

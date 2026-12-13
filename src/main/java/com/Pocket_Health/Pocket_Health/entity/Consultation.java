@@ -38,4 +38,8 @@ public class Consultation {
 
     @Column(nullable = false)
     private String status = "scheduled";
+
+    /** "regular" (new concern) or "review" (follow-up). */
+    @Column(name = "visit_type", nullable = false, length = 20)
+    private String visitType = "regular";
 }

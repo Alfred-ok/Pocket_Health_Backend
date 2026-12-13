@@ -47,6 +47,7 @@ public class AppointmentService {
                 .durationSlot(durationSlot)
                 .status("pending")
                 .attended(false)
+                .visitType(VisitTypes.normalize(body.get("visitType")))
                 .build();
         return appointmentRepository.save(appointment);
     }
@@ -83,6 +84,7 @@ public class AppointmentService {
         Appointment a = getById(id);
         if (body.containsKey("status"))   a.setStatus((String) body.get("status"));
         if (body.containsKey("attended")) a.setAttended((Boolean) body.get("attended"));
+        if (body.containsKey("visitType")) a.setVisitType(VisitTypes.normalize(body.get("visitType")));
         return appointmentRepository.save(a);
     }
 

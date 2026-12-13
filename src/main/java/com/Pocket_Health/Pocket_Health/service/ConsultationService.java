@@ -37,6 +37,7 @@ public class ConsultationService {
                 .endedAt(body.get("endedAt") != null ? OffsetDateTime.parse((String) body.get("endedAt")) : null)
                 .amountCharged(body.get("amountCharged") != null ? new BigDecimal(body.get("amountCharged").toString()) : null)
                 .status(body.get("status") != null ? (String) body.get("status") : "scheduled")
+                .visitType(VisitTypes.normalize(body.get("visitType")))
                 .build();
         return consultationRepository.save(consultation);
     }
@@ -60,6 +61,8 @@ public class ConsultationService {
     public Consultation update(UUID id, Map<String, Object> body) {
         Consultation c = getById(id);
         if (body.containsKey("status"))    c.setStatus((String) body.get("status"));
+        if (body.containsKey("startedAt")) c.setStartedAt(OffsetDateTime.parse((String) body.get("startedAt")));
+        if (body.containsKey("visitType")) c.setVisitType(VisitTypes.normalize(body.get("visitType")));
         if (body.containsKey("endedAt"))   c.setEndedAt(OffsetDateTime.parse((String) body.get("endedAt")));
         if (body.containsKey("amountCharged")) c.setAmountCharged(new BigDecimal(body.get("amountCharged").toString()));
         return consultationRepository.save(c);

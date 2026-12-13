@@ -34,4 +34,8 @@ public class Appointment {
 
     @Column(nullable = false)
     private Boolean attended = false;
+
+    /** "regular" (new concern) or "review" (follow-up). */
+    @Column(name = "visit_type", nullable = false, length = 20)
+    private String visitType = "regular";
 }
